@@ -1,0 +1,56 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Press Start 2P', cursive;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    background: url("../IMG/Fondo Principal.jpg") no-repeat center center/cover;
+    background-attachment: fixed;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+h1 {
+    font-size: 48px;
+    color: white;
+    text-shadow: 5px 5px 10px black;
+    margin-bottom: 40px;
+}
+
+button {
+    font-family: 'Press Start 2P', cursive;
+    background-color: #ffc800;
+    padding: 15px 30px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+}
+
+button a {
+    text-decoration: none;
+    color: black;
+}
+
+footer {
+    background-color: rgba(0, 0, 0, 0.5); /* negro con 50% de transparencia */
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 12px;
+}

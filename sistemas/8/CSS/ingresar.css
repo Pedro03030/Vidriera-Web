@@ -1,0 +1,122 @@
+body {
+    font-family: 'Press Start 2P', cursive;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Fondo */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("../IMG/Fondo\ Agregar.jpg") no-repeat center center/cover;
+    z-index: -1;
+}
+
+/* Ocultar el input de archivo */
+.Img {
+    display: none;
+}
+
+/* Label que actúa como botón con imagen */
+.ImgLabel {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    top: 25%;
+    left: 49%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    background: url("../IMG/Subida.png") no-repeat center center;
+    background-size: cover;
+    border: none;
+}
+
+/* Campo ID en el primer espacio blanco */
+.ID {
+    font-family: 'Press Start 2P', cursive;
+    position: absolute;
+    width: 200px;
+    height: 40px;
+    background: none;
+    color: black;
+    border: none;
+    cursor: pointer;
+    top: 62%; /* Ajusta según necesites */
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Campo Nombre en el segundo espacio blanco */
+.Nombre {
+    font-family: 'Press Start 2P', cursive;
+    position: absolute;
+    width: 200px;
+    height: 40px;
+    background: none;
+    color: black;
+    border: none;
+    cursor: pointer;
+    top: 71%; /* Ajusta según necesites */
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Botón Registrar en el área verde */
+.Registrar {
+    font-family: 'Press Start 2P', cursive;
+    position: absolute;
+    width: 200px;
+    height: 40px;
+    background: none;
+    color: black;
+    border: none;
+    cursor: pointer;
+    top: 84%; /* Ajusta según necesites */
+    left: 49%;
+    transform: translateX(-50%);
+}
+ 
+h4 {
+    font-size: 20px;
+    color: white;
+    text-shadow: 5px 5px 10px black;
+    position: absolute;
+    top: 20px;
+    left: 10px;
+}
+
+.Retroceso {
+    bottom: 00px;
+    left: 20px;
+}
+
+
+a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: fixed;
+    text-decoration: none;
+    color: white;
+    width: 200px;
+    text-shadow: 5px 5px 10px black;
+    gap: 5px;
+}
+
+.img-Retroceso {
+    width: 200px;
+    height: 200px;
+}
