@@ -23,7 +23,6 @@
       --ff-body:    'DM Sans', sans-serif;
 
       --r-sm: 6px;
-      --r-md: 12px;
       --r-lg: 20px;
 
       --shadow-hover: 0 12px 40px rgba(0,0,0,.13), 0 2px 8px rgba(0,0,0,.06);
@@ -36,6 +35,7 @@
       font-family: var(--ff-body);
       font-weight: 300;
       background: var(--ink);
+      color: var(--ink);
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -51,8 +51,8 @@
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(ellipse 70% 60% at 20% 50%, rgba(200,169,110,.12) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 50% at 90% 80%, rgba(45,106,79,.10) 0%, transparent 60%);
+        radial-gradient(ellipse 70% 60% at 80% 50%, rgba(200,169,110,.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 10% 80%, rgba(45,106,79,.10) 0%, transparent 60%);
       pointer-events: none;
     }
 
@@ -116,7 +116,6 @@
       font-size: 2rem;
       font-weight: 900;
       line-height: 1.1;
-      color: var(--ink);
       margin-bottom: .4rem;
     }
 
@@ -134,7 +133,7 @@
       margin-bottom: 2rem;
     }
 
-    /* ── Form ── */
+    /* ── Campos ── */
     .form-label-custom {
       display: block;
       font-size: .75rem;
@@ -167,28 +166,12 @@
       background: #fff;
     }
 
-    /* Forgot password */
-    .forgot-row {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: -.6rem;
-      margin-bottom: 1.2rem;
+    .form-control-custom.is-invalid {
+      border-color: #b91c1c;
+      box-shadow: 0 0 0 3px rgba(185,28,28,.1);
     }
 
-    .forgot-link {
-      font-size: .8rem;
-      color: var(--muted);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: all var(--transition);
-    }
-
-    .forgot-link:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    /* Submit */
+    /* ── Botón ── */
     .btn-submit {
       width: 100%;
       font-family: var(--ff-body);
@@ -203,6 +186,7 @@
       padding: .88rem;
       cursor: pointer;
       transition: all var(--transition);
+      margin-top: .4rem;
     }
 
     .btn-submit:hover {
@@ -211,32 +195,17 @@
       box-shadow: 0 6px 20px rgba(0,0,0,.2);
     }
 
-    /* Divider OR */
-    .or-divider {
-      display: flex;
-      align-items: center;
-      gap: .8rem;
-      margin: 1.4rem 0;
-      color: var(--muted);
-      font-size: .78rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
+    .btn-submit:active { transform: translateY(0); }
 
-    .or-divider::before,
-    .or-divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    /* Feedback */
+    /* ── Feedback ── */
     .alert-custom {
       border-radius: var(--r-sm);
       padding: .7rem 1rem;
       font-size: .85rem;
       margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
     }
 
     .alert-custom.success {
@@ -251,7 +220,7 @@
       color: #b91c1c;
     }
 
-    /* Register link */
+    /* ── Link registro ── */
     .register-link {
       text-align: center;
       margin-top: 1.4rem;
@@ -276,26 +245,20 @@
 
     <a href="index.php" class="card-brand">Vidriera<span>Web</span></a>
 
-    <div class="card-eyebrow">✦ Bienvenido de nuevo</div>
+    <div class="card-eyebrow">✦ Bienvenido</div>
     <h1 class="card-title">Iniciar sesión</h1>
     <p class="card-subtitle">Ingresá tus datos para continuar.</p>
     <div class="card-divider"></div>
 
     <label class="form-label-custom">Email</label>
-    <input type="email" id="email" name="email" class="form-control-custom" placeholder="tu@email.com" required>
+    <input type="email" id="email" class="form-control-custom" placeholder="tu@email.com">
 
     <label class="form-label-custom">Contraseña</label>
-    <input type="password" id="password" name="password" class="form-control-custom" placeholder="••••••••" required>
+    <input type="password" id="password_hash" class="form-control-custom" placeholder="••••••••">
 
-    <div class="forgot-row">
-      <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
-    </div>
-
-    <button type="button" id="btn" class="btn-submit">Ingresar</button>
+    <button type="button" id="btnLogin" class="btn-submit">Ingresar</button>
 
     <div id="datos"></div>
-
-    <div class="or-divider">o</div>
 
     <p class="register-link">¿No tenés cuenta? <a href="registro.php">Registrate acá</a></p>
 
@@ -304,17 +267,48 @@
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    $("#btn").click(function () {
-      let email    = $("#email").val().trim();
-      let password = $("#password").val().trim();
+    function showAlert(msg, type) {
+      let icon = type === "success" ? "✔" : "✖";
+      $("#datos").html("<div class='alert-custom " + type + "'>" + icon + " " + msg + "</div>");
+    }
 
-      if (!email)    { showAlert("El email no puede estar vacío.", "danger"); return; }
-      if (!password) { showAlert("La contraseña no puede estar vacía.", "danger"); return; }
+    $(".form-control-custom").on("input", function () {
+      $(this).removeClass("is-invalid");
+      $("#datos").html("");
+    });
 
-      $.ajax({
+    // También enviar con Enter
+    $(".form-control-custom").on("keydown", function (e) {
+      if (e.key === "Enter") $("#btnLogin").click();
+    });
+
+    $("#btnLogin").click(function () {
+      let email         = $("#email").val().trim();
+      let password_hash = $("#password_hash").val().trim();
+
+      let valid = true;
+
+      if (!email) {
+        $("#email").addClass("is-invalid");
+        valid = false;
+      }
+      if (!password_hash) {
+        $("#password_hash").addClass("is-invalid");
+        valid = false;
+      }
+      if (!valid) {
+        showAlert("Completá todos los campos.", "danger");
+        return;
+      }
+
+      // Capturar redirect si viene en URL
+const urlParams = new URLSearchParams(window.location.search);
+const redirectUrl = urlParams.get('redirect') || '';
+
+$.ajax({
         url: "back/login.php",
         type: "POST",
-        data: { email, password },
+        data: { email, password_hash, redirect: redirectUrl },
         success: function (resp) {
           var R = JSON.parse(resp);
           console.log(R);
@@ -322,21 +316,17 @@
             showAlert(R.error, "danger");
           } else {
             showAlert(R.mensaje, "success");
-            // Redirigir si el backend devuelve una URL
-            if (R.redirect) setTimeout(() => window.location.href = R.redirect, 800);
+            // Redirigir luego de 1 segundo
+            setTimeout(function () {
+              window.location.href = R.redirigir || "principal.php";
+            }, 1000);
           }
+        },
+        error: function () {
+          showAlert("Error al conectar con el servidor.", "danger");
         }
       });
     });
-
-    // Permitir enviar con Enter
-    $(document).on("keypress", function(e) {
-      if (e.which === 13) $("#btn").click();
-    });
-
-    function showAlert(msg, type) {
-      $("#datos").html("<div class='alert-custom " + type + "'>" + msg + "</div>");
-    }
   </script>
 </body>
 </html>

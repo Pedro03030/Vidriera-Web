@@ -260,8 +260,11 @@
         <input type="password" id="password_hash" name="password_hash" class="form-control-custom" placeholder="••••••••" required>
       </div>
       <div class="col-12">
-        <label class="form-label-custom">Rol</label>
-        <input type="text" id="rol" name="rol" class="form-control-custom" placeholder="Ej: admin, usuario…" required>
+        <label class="form-label-custom">Tipo de usuario</label>
+        <select id="rol" name="rol" class="form-control-custom">
+          <option value="alumno">Alumno</option>
+          <option value="usuario">Usuario</option>
+        </select>
       </div>
     </div>
 
@@ -285,7 +288,6 @@
       if (!nombre)        { showAlert("El nombre no puede estar vacío.", "danger"); return; }
       if (!email)         { showAlert("El email no puede estar vacío.", "danger"); return; }
       if (!password_hash) { showAlert("La contraseña no puede estar vacía.", "danger"); return; }
-      if (!rol)           { showAlert("El rol no puede estar vacío.", "danger"); return; }
 
       $.ajax({
         url: "back/insert.php",
@@ -295,7 +297,7 @@
           var R = JSON.parse(resp);
           console.log(R);
           showAlert(R.mensaje, R.error ? "danger" : "success");
-          if (!R.error) $("#nombre, #email, #password_hash, #rol").val("");
+          if (!R.error) $("#nombre, #email, #password_hash").val(""); $("#rol").val("alumno");
         }
       });
     });
