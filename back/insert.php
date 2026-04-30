@@ -1,5 +1,4 @@
 <?php
-<<<<<<< HEAD
 include("conexion.php");
 
 $nombre        = $_POST['nombre']        ?? '';
@@ -22,8 +21,11 @@ if (mysqli_stmt_num_rows($check) > 0) {
     exit();
 }
 
+// Hashear la contraseña correctamente
+$hashed = password_hash($password_hash, PASSWORD_DEFAULT);
+
 $stmt = mysqli_prepare($conexion, "INSERT INTO usuarios (nombre, email, password_hash, rol) VALUES (?, ?, ?, ?)");
-mysqli_stmt_bind_param($stmt, "ssss", $nombre, $email, $password_hash, $rol);
+mysqli_stmt_bind_param($stmt, "ssss", $nombre, $email, $hashed, $rol);
 $resultado = mysqli_stmt_execute($stmt);
 
 if (!$resultado) {
@@ -31,27 +33,4 @@ if (!$resultado) {
 } else {
     echo json_encode(["mensaje" => "Usuario agregado correctamente."]);
 }
-=======
-
-include("conexion.php");
-
-
-$nombre = $_POST['nombre'];
-$email = $_POST['email'];
-$password_hash = $_POST['password_hash'];
-$rol = $_POST['rol'];
-
-
-$sql = "INSERT INTO usuarios(nombre, email, password_hash, rol) VALUES ('$nombre', '$email', '$password_hash', '$rol')";
-$resultado = mysqli_query($conexion, $sql);
-
-if (!$resultado) {
-    echo json_encode(["status" => "error", "mensaje" => mysqli_error($conexion)]);
-} else {
-    echo json_encode(["status" => "ok", "mensaje" => "Datos cargados correctamente"]);
-}
-
 ?>
-
-
->>>>>>> 7d118ae68e7e709aff82bd785532a4fb20050ee6

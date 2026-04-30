@@ -119,7 +119,12 @@ $pre_sistema_nombre = htmlspecialchars($_GET['sistema_nombre'] ?? '');
 
 <nav class="navbar navbar-expand-lg">
   <div class="container d-flex justify-content-between align-items-center gap-3">
-    <a class="navbar-brand" href="principal.php">Vidriera<span>Web</span></a>
+    <a class="navbar-brand" href="principal.php" style="display:flex;align-items:center;gap:10px;">
+      <img src="assets/logos/logo_tecnica.png" alt="EST" style="height:70px;width:auto;object-fit:contain;filter:brightness(0) invert(1);">
+      <img src="assets/logos/logo_prog.png" alt="Prog" style="height:70px;width:auto;object-fit:contain;">
+      <span style="width:1px;height:50px;background:rgba(255,255,255,0.2);display:inline-block;margin:0 6px;"></span>
+      Vidriera<span>Web</span>
+    </a>
     <div class="d-flex align-items-center gap-2 flex-wrap">
       <div class="user-badge d-none d-sm-flex">👤 <strong><?= $nombre ?></strong></div>
       <a href="back/cerrar_sesion.php" class="btn-nav btn-nav-danger">Salir</a>
@@ -176,10 +181,6 @@ $pre_sistema_nombre = htmlspecialchars($_GET['sistema_nombre'] ?? '');
         </select>
       </div>
       <div class="col-md-6">
-        <label class="form-label-custom">Presupuesto estimado ($)</label>
-        <input type="number" id="presupuesto" class="form-control-custom" placeholder="0 = a convenir" min="0">
-      </div>
-      <div class="col-md-6">
         <label class="form-label-custom">Notas adicionales</label>
         <input type="text" id="notas" class="form-control-custom" placeholder="Cualquier detalle extra…">
       </div>
@@ -202,10 +203,36 @@ $pre_sistema_nombre = htmlspecialchars($_GET['sistema_nombre'] ?? '');
 
 </div>
 
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
 <footer>
-  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
-    <span class="footer-brand">Vidriera<span>Web</span></span>
-    <p>© 2025 VidreiraWeb — Todos los derechos reservados</p>
+  <div class="container">
+    <div class="row gy-4 align-items-center">
+
+      <!-- Logos -->
+      <div class="col-12 col-md-3 text-center text-md-start d-flex align-items-center gap-3">
+        <img src="assets/logos/logo_tecnica.png" alt="EST" style="height:60px;width:auto;filter:brightness(0) invert(1);opacity:.85;">
+        <img src="assets/logos/logo_prog.png" alt="Prog" style="height:60px;width:auto;opacity:.85;">
+      </div>
+
+      <!-- Info escuela -->
+      <div class="col-12 col-md-6 text-center">
+        <p class="footer-school-name">Escuela de Educación Técnica N°1</p>
+        <p class="footer-school-sub">E.E.S.T N°1 — Santa Teresita</p>
+        <div class="footer-info-grid">
+          <span>📍 Calle 104 y 124, Santa Teresita</span>
+          <span>📞 02246 - 423-529</span>
+          <span>✉️ <a href="mailto:tecnica1lacosta@abc.gob.ar">tecnica1lacosta@abc.gob.ar</a></span>
+          <span>🌐 <a href="https://www.tecnica1lacosta.edu.ar/" target="_blank">tecnica1lacosta.edu.ar</a></span>
+        </div>
+      </div>
+
+      <!-- Brand + copy -->
+      <div class="col-12 col-md-3 text-center text-md-end">
+        <span class="footer-brand">Vidriera<span>Web</span></span>
+        <p style="margin-top:.4rem;">© 2025 — Todos los derechos reservados</p>
+      </div>
+
+    </div>
   </div>
 </footer>
 
@@ -239,7 +266,6 @@ $("#btnEnviar").click(function(){
       descripcion: descripcion,
       referencia:  $("#referencia").val().trim(),
       plazo:       $("#plazo").val(),
-      presupuesto: $("#presupuesto").val() || 0,
       notas:       $("#notas").val().trim()
     },
     success: function(resp){
@@ -249,7 +275,7 @@ $("#btnEnviar").click(function(){
           showAlerta(R.error, "danger");
         } else {
           showAlerta("✔ Solicitud enviada correctamente.", "success");
-          $("#titulo, #descripcion, #referencia, #notas, #presupuesto").val("");
+          $("#titulo, #descripcion, #referencia, #notas").val("");
           $("#plazo").val("sin_urgencia");
           $(".tipo-chip").removeClass("selected");
           $(".tipo-chip[data-val='landing']").addClass("selected");

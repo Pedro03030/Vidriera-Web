@@ -34,7 +34,7 @@
     h1, h2, h3 { font-family: var(--ff-display); line-height: 1.15; }
 
     /* ─── NAVBAR ─── */
-    .navbar { background: rgba(15,15,15,.96) !important; backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.06); padding: 1rem 0; position: sticky; top: 0; z-index: 1000; }
+    .navbar { background: rgba(15,15,15,.96) !important; backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.06); padding: 0.4rem 0; position: sticky; top: 0; z-index: 1000; }
     .navbar-brand { font-family: var(--ff-display); font-size: 1.45rem; font-weight: 900; letter-spacing: -.01em; color: var(--paper) !important; }
     .navbar-brand span { color: var(--accent); }
     .nav-link { font-family: var(--ff-body); font-weight: 400; font-size: .88rem; letter-spacing: .06em; text-transform: uppercase; color: rgba(245,242,236,.7) !important; transition: color var(--transition); padding: .4rem .8rem !important; }
@@ -98,12 +98,6 @@
     .service-card p { font-size: .8rem; color: rgba(245,242,236,.45); margin-top: .35rem; margin-bottom: 0; }
 
     /* ─── CONTACTO ─── */
-    #contacto { padding: 5rem 0; }
-    .contact-left h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
-    .contact-left p { color: var(--muted); margin-bottom: 2rem; max-width: 380px; }
-    .contact-info-item { display: flex; align-items: center; gap: .8rem; margin-bottom: .9rem; font-size: .9rem; color: var(--muted); }
-    .contact-info-icon { width: 36px; height: 36px; background: rgba(200,169,110,.12); border-radius: 8px; display: grid; place-items: center; font-size: 1rem; flex-shrink: 0; }
-    .contact-form-wrap { background: #fff; border-radius: var(--r-lg); padding: 2.5rem; box-shadow: var(--shadow-card); }
     .form-label-custom { display: block; font-size: .78rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
     .form-control-custom { width: 100%; background: var(--paper); border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--ink); font-family: var(--ff-body); font-size: .9rem; padding: .7rem 1rem; transition: all var(--transition); margin-bottom: 1.1rem; }
     .form-control-custom::placeholder { color: rgba(15,15,15,.35); }
@@ -116,10 +110,15 @@
     .alert-custom.danger { background: rgba(185,28,28,.07); border: 1px solid rgba(185,28,28,.18); color: #b91c1c; }
 
     /* ─── FOOTER ─── */
-    footer { background: #080808; color: rgba(245,242,236,.55); padding: 2rem 0; border-top: 1px solid rgba(255,255,255,.06); }
-    .footer-brand { font-family: var(--ff-display); font-size: 1.1rem; font-weight: 700; color: var(--paper); }
+    footer { background: #080808; color: rgba(245,242,236,.55); padding: 2.5rem 0 1.8rem; border-top: 1px solid rgba(255,255,255,.06); }
+    .footer-brand { font-family: var(--ff-display); font-size: 1.1rem; font-weight: 700; color: var(--paper); display:block; }
     .footer-brand span { color: var(--accent); }
     footer p { font-size: .82rem; margin: 0; }
+    .footer-school-name { font-family: var(--ff-display); font-size: 1rem; font-weight: 700; color: var(--paper); margin-bottom: .15rem; }
+    .footer-school-sub { font-size: .78rem; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .7rem; }
+    .footer-info-grid { display: flex; flex-direction: column; gap: .25rem; font-size: .82rem; }
+    .footer-info-grid a { color: rgba(245,242,236,.55); text-decoration: none; transition: color .25s; }
+    .footer-info-grid a:hover { color: var(--accent); }
     .footer-links a { color: rgba(245,242,236,.45); text-decoration: none; font-size: .83rem; transition: color var(--transition); }
     .footer-links a:hover { color: var(--accent); }
 
@@ -146,7 +145,12 @@
 <!-- ═══════════════════ NAVBAR ═══════════════════ -->
 <nav class="navbar navbar-expand-lg">
   <div class="container">
-    <a class="navbar-brand" href="principal.php">Vidriera<span>Web</span></a>
+    <a class="navbar-brand" href="principal.php" style="display:flex;align-items:center;gap:10px;">
+      <img src="assets/logos/logo_tecnica.png" alt="EST" style="height:70px;width:auto;object-fit:contain;filter:brightness(0) invert(1);">
+      <img src="assets/logos/logo_prog.png" alt="Prog" style="height:70px;width:auto;object-fit:contain;">
+      <span style="width:1px;height:50px;background:rgba(255,255,255,0.2);display:inline-block;margin:0 6px;"></span>
+      Vidriera<span>Web</span>
+    </a>
     <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -155,7 +159,7 @@
         <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
         <li class="nav-item"><a class="nav-link" href="#plantillas">Sistemas</a></li>
         <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
-        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        
       </ul>
       <div class="d-flex align-items-center gap-3 flex-wrap">
         <div class="nav-search">
@@ -244,43 +248,37 @@
 </section>
 
 <!-- ═══════════════════ CONTACTO ═══════════════════ -->
-<section id="contacto">
-  <div class="container">
-    <div class="row g-5 align-items-center">
-      <div class="col-lg-5 contact-left">
-        <span class="section-label">Escribinos</span>
-        <h2>Hablemos de<br>tu proyecto</h2>
-        <div class="section-divider" style="margin:1rem 0"></div>
-        <p>Completá el formulario y te respondemos dentro de las 24 hs.</p>
-        <div class="contact-info-item"><div class="contact-info-icon">📧</div> hola@vidreiraweb.com</div>
-        <div class="contact-info-item"><div class="contact-info-icon">📍</div> Buenos Aires, Argentina</div>
-        <div class="contact-info-item"><div class="contact-info-icon">🕐</div> Lun – Vie, 9:00 – 18:00</div>
-      </div>
-      <div class="col-lg-7">
-        <div class="contact-form-wrap">
-          <label class="form-label-custom">Nombre</label>
-          <input type="text" id="contactoNombre" class="form-control-custom" placeholder="Tu nombre completo">
-          <label class="form-label-custom">Email</label>
-          <input type="email" id="contactoEmail" class="form-control-custom" placeholder="tu@email.com">
-          <label class="form-label-custom">Mensaje</label>
-          <textarea id="contactoMensaje" class="form-control-custom" placeholder="Contanos sobre tu proyecto…"></textarea>
-          <button class="btn-submit" id="btnContacto">Enviar mensaje</button>
-          <div id="mensajeContacto"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ═══════════════════ FOOTER ═══════════════════ -->
 <footer>
-  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
-    <span class="footer-brand">Vidriera<span>Web</span></span>
-    <p>© 2025 VidreiraWeb — Todos los derechos reservados</p>
-    <div class="footer-links d-flex gap-3">
-      <a href="#">Facebook</a>
-      <a href="#">Instagram</a>
-      <a href="#">Twitter</a>
+  <div class="container">
+    <div class="row gy-4 align-items-center">
+
+      <!-- Logos -->
+      <div class="col-12 col-md-3 text-center text-md-start d-flex align-items-center gap-3">
+        <img src="assets/logos/logo_tecnica.png" alt="EST" style="height:60px;width:auto;filter:brightness(0) invert(1);opacity:.85;">
+        <img src="assets/logos/logo_prog.png" alt="Prog" style="height:60px;width:auto;opacity:.85;">
+      </div>
+
+      <!-- Info escuela -->
+      <div class="col-12 col-md-6 text-center">
+        <p class="footer-school-name">Escuela de Educación Técnica N°1</p>
+        <p class="footer-school-sub">E.E.S.T N°1 — Santa Teresita</p>
+        <div class="footer-info-grid">
+          <span>📍 Calle 104 y 124, Santa Teresita</span>
+          <span>📞 02246 - 423-529</span>
+          <span>✉️ <a href="mailto:tecnica1lacosta@abc.gob.ar">tecnica1lacosta@abc.gob.ar</a></span>
+          <span>🌐 <a href="https://www.tecnica1lacosta.edu.ar/" target="_blank">tecnica1lacosta.edu.ar</a></span>
+        </div>
+      </div>
+
+      <!-- Brand + copy -->
+      <div class="col-12 col-md-3 text-center text-md-end">
+        <span class="footer-brand">Vidriera<span>Web</span></span>
+        <p style="margin-top:.4rem;">© 2025 — Todos los derechos reservados</p>
+      </div>
+
     </div>
   </div>
 </footer>
@@ -352,30 +350,6 @@ $("#inputBuscar").on("keyup", function() {
   buscarTimer = setTimeout(() => cargarPlantillas(q), 300);
 });
 
-$("#btnContacto").click(function() {
-  let nombre  = $("#contactoNombre").val().trim();
-  let email   = $("#contactoEmail").val().trim();
-  let mensaje = $("#contactoMensaje").val().trim();
-  if (!nombre || !email || !mensaje) {
-    $("#mensajeContacto").html("<div class='alert-custom danger'>Completá todos los campos.</div>");
-    return;
-  }
-  $.post("back/contacto.php", { nombre, email, mensaje }, function(res) {
-    try {
-      res = JSON.parse(res);
-      if (res.error) {
-        $("#mensajeContacto").html("<div class='alert-custom danger'>" + res.error + "</div>");
-      } else {
-        $("#mensajeContacto").html("<div class='alert-custom success'>✔ Mensaje enviado. Te respondemos pronto.</div>");
-        $("#contactoNombre, #contactoEmail, #contactoMensaje").val("");
-      }
-    } catch(e) {
-      $("#mensajeContacto").html("<div class='alert-custom success'>✔ Mensaje enviado. Te respondemos pronto.</div>");
-    }
-  }).fail(function() {
-    $("#mensajeContacto").html("<div class='alert-custom danger'>Error al enviar. Intentá de nuevo.</div>");
-  });
-});
 
 cargarPlantillas();
 </script>

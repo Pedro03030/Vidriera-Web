@@ -36,10 +36,10 @@ if (!isset($_SESSION['user_id']) || $_SESSION['rol'] !== 'admin') {
     body{font-family:var(--ff-body);font-weight:300;background:var(--cream);color:var(--ink);line-height:1.65;min-height:100vh;-webkit-font-smoothing:antialiased;}
     h1,h2,h3{font-family:var(--ff-display);line-height:1.15;}
 
-    .navbar{background:rgba(15,15,15,.96)!important;backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06);padding:1rem 0;position:sticky;top:0;z-index:1000;}
-    .navbar-brand{font-family:var(--ff-display);font-size:1.45rem;font-weight:900;color:var(--paper)!important;text-decoration:none;}
+    .navbar{background:rgba(15,15,15,.96)!important;backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06);padding:.6rem 0;position:sticky;top:0;z-index:1000;}
+    .navbar-brand{font-family:var(--ff-display);font-size:1.45rem;font-weight:900;color:var(--paper)!important;text-decoration:none;display:flex;align-items:center;gap:10px;}
     .navbar-brand span{color:var(--accent);}
-    .btn-nav-action{font-family:var(--ff-body);font-size:.84rem;font-weight:500;border-radius:100px;padding:.38rem 1.1rem;text-decoration:none;transition:all var(--transition);display:inline-flex;align-items:center;gap:.4rem;}
+    .btn-nav{font-family:var(--ff-body);font-size:.84rem;font-weight:500;border-radius:100px;padding:.38rem 1.1rem;text-decoration:none;transition:all var(--transition);display:inline-flex;align-items:center;gap:.4rem;}
     .btn-nav-outline{border:1px solid rgba(255,255,255,.25);color:var(--paper);}
     .btn-nav-outline:hover{border-color:var(--accent);color:var(--accent);background:rgba(200,169,110,.08);}
     .btn-nav-accent{background:var(--accent);color:var(--ink);border:1px solid var(--accent);}
@@ -127,10 +127,15 @@ if (!isset($_SESSION['user_id']) || $_SESSION['rol'] !== 'admin') {
     .alert-modal.danger{background:rgba(185,28,28,.15);border:1px solid rgba(185,28,28,.3);color:#fca5a5;}
     .alert-modal.success{background:rgba(45,106,79,.15);border:1px solid rgba(45,106,79,.3);color:#6ee7b7;}
 
-    footer{background:#080808;color:rgba(245,242,236,.55);padding:2rem 0;border-top:1px solid rgba(255,255,255,.06);margin-top:4rem;}
-    .footer-brand{font-family:var(--ff-display);font-size:1.1rem;font-weight:700;color:var(--paper);}
+    footer{background:#080808;color:rgba(245,242,236,.55);padding:1.8rem 0;border-top:1px solid rgba(255,255,255,.06);margin-top:4rem;}
+    .footer-brand{font-family:var(--ff-display);font-size:1.1rem;font-weight:700;color:var(--paper);display:block;}
     .footer-brand span{color:var(--accent);}
-    footer p{font-size:.82rem;margin:0;}
+    footer p{font-size:.8rem;margin:0;}
+    .footer-school-name{font-family:var(--ff-display);font-size:1rem;font-weight:700;color:var(--paper);margin-bottom:.15rem;}
+    .footer-school-sub{font-size:.78rem;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.7rem;}
+    .footer-info-grid{display:flex;flex-direction:column;gap:.25rem;font-size:.82rem;}
+    .footer-info-grid a{color:rgba(245,242,236,.55);text-decoration:none;transition:color .25s;}
+    .footer-info-grid a:hover{color:var(--accent);}
 
     @media(max-width:768px){.table-wrap{overflow-x:auto;}}
   </style>
@@ -138,12 +143,17 @@ if (!isset($_SESSION['user_id']) || $_SESSION['rol'] !== 'admin') {
 <body>
 
 <nav class="navbar navbar-expand-lg">
-  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
-    <a class="navbar-brand" href="principal.php">Vidriera<span>Web</span></a>
-    <div class="d-flex gap-2 flex-wrap">
-      <a href="admin_solicitudes.php" class="btn-nav-action btn-nav-outline">📋 Solicitudes</a>
-      <a href="registro.php" class="btn-nav-action btn-nav-accent">+ Nuevo usuario</a>
-      <a href="back/cerrar_sesion.php" class="btn-nav-action btn-nav-danger">Salir</a>
+  <div class="container d-flex justify-content-between align-items-center gap-3">
+    <a class="navbar-brand" href="principal.php">
+      <img src="assets/logos/logo_tecnica.png" alt="EST" style="height:70px;width:auto;object-fit:contain;filter:brightness(0) invert(1);">
+      <img src="assets/logos/logo_prog.png" alt="Prog" style="height:70px;width:auto;object-fit:contain;">
+      <span style="width:1px;height:50px;background:rgba(255,255,255,0.2);display:inline-block;margin:0 6px;"></span>
+      Vidriera<span>Web</span>
+    </a>
+    <div class="d-flex gap-2 flex-wrap align-items-center">
+      <a href="admin_solicitudes.php" class="btn-nav btn-nav-outline">📋 Solicitudes</a>
+      <a href="registro.php" class="btn-nav btn-nav-accent">+ Nuevo usuario</a>
+      <a href="back/cerrar_sesion.php" class="btn-nav btn-nav-danger">Salir</a>
     </div>
   </div>
 </nav>
@@ -265,9 +275,27 @@ if (!isset($_SESSION['user_id']) || $_SESSION['rol'] !== 'admin') {
 </div>
 
 <footer>
-  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
-    <span class="footer-brand">Vidriera<span>Web</span></span>
-    <p>© 2025 VidreiraWeb — Todos los derechos reservados</p>
+  <div class="container">
+    <div class="row gy-4 align-items-center">
+      <div class="col-12 col-md-3 text-center text-md-start d-flex align-items-center gap-3">
+        <img src="assets/logos/logo_tecnica.png" alt="EST" style="height:60px;width:auto;filter:brightness(0) invert(1);opacity:.85;">
+        <img src="assets/logos/logo_prog.png" alt="Prog" style="height:60px;width:auto;opacity:.85;">
+      </div>
+      <div class="col-12 col-md-6 text-center">
+        <p class="footer-school-name">Escuela de Educación Técnica N°1</p>
+        <p class="footer-school-sub">E.E.S.T N°1 — Santa Teresita</p>
+        <div class="footer-info-grid">
+          <span>📍 Calle 104 y 124, Santa Teresita</span>
+          <span>📞 02246 - 423-529</span>
+          <span>✉️ <a href="mailto:tecnica1lacosta@abc.gob.ar">tecnica1lacosta@abc.gob.ar</a></span>
+          <span>🌐 <a href="https://www.tecnica1lacosta.edu.ar/" target="_blank">tecnica1lacosta.edu.ar</a></span>
+        </div>
+      </div>
+      <div class="col-12 col-md-3 text-center text-md-end">
+        <span class="footer-brand">Vidriera<span>Web</span></span>
+        <p style="margin-top:.4rem;">© 2025 — Todos los derechos reservados</p>
+      </div>
+    </div>
   </div>
 </footer>
 
@@ -341,17 +369,23 @@ function cargarPaginasAdmin() {
       const badgeLabel = { pendiente:'⏳ Pendiente', aprobado:'✔ Aprobado', rechazado:'✖ Rechazado' };
       let html = items.map(p => {
         let esDestacado = parseInt(p.destacado) === 1;
+        let imgHtml = p.imagen
+          ? `<img src="${esc(p.imagen)}" alt="${esc(p.titulo)}" style="width:64px;height:48px;object-fit:cover;border-radius:6px;flex-shrink:0;">`
+          : `<div style="width:64px;height:48px;background:rgba(200,169,110,.1);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.3rem;">🖥</div>`;
         return `
         <div class="pagina-card" id="pcard-${p.id}">
-          <div class="pagina-info">
+          ${imgHtml}
+          <div class="pagina-info" style="flex:1;min-width:0;">
             <h6>${esc(p.titulo)} ${esDestacado ? '<span style="color:#c8a96e;font-size:.75rem;">★ Destacado</span>' : ''}</h6>
             <small>👤 ${esc(p.alumno)} &nbsp;·&nbsp; ${esc(p.categoria)}</small>
+            ${p.descripcion ? `<div style="font-size:.78rem;color:var(--muted);margin-top:.2rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:340px;">${esc(p.descripcion)}</div>` : ''}
+            ${p.url ? `<div style="font-size:.75rem;margin-top:.15rem;"><a href="${esc(p.url)}" target="_blank" style="color:var(--accent);word-break:break-all;">${esc(p.url)}</a></div>` : ''}
           </div>
           <div class="pagina-actions">
             <span class="badge-estado-pag ${badgeClass[p.estado]||'est-pendiente'}" id="badge-${p.id}">${badgeLabel[p.estado]||p.estado}</span>
-            ${p.url ? `<a href="ver_sistema.php?id=${p.id}" target="_blank" class="btn-ver-pag">Ver →</a>` : ''}
+            ${p.url ? `<a href="${esc(p.url)}" target="_blank" class="btn-ver-pag">Ver →</a>` : ''}
             <button class="btn-destacar" id="dest-${p.id}" onclick="toggleDestacado(${p.id},${esDestacado?0:1})"
-              style="background:${esDestacado?'rgba(200,169,110,.25)':' rgba(200,169,110,.08)'};color:#c8a96e;border:1px solid rgba(200,169,110,.3);border-radius:6px;padding:.3rem .7rem;cursor:pointer;font-size:.78rem;font-weight:600;">
+              style="background:${esDestacado?'rgba(200,169,110,.25)':'rgba(200,169,110,.08)'};color:#c8a96e;border:1px solid rgba(200,169,110,.3);border-radius:6px;padding:.3rem .7rem;cursor:pointer;font-size:.78rem;font-weight:600;">
               ${esDestacado ? '★ Destacado' : '☆ Destacar'}
             </button>
             <button class="btn-aprobar" onclick="cambiarEstadoPag(${p.id},'aprobado')">✔ Aprobar</button>

@@ -91,7 +91,12 @@ if (!isset($_SESSION['user_id']) || $_SESSION['rol'] !== 'admin') {
 
 <nav class="navbar">
   <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
-    <a class="navbar-brand" href="principal.php">Vidriera<span>Web</span></a>
+    <a class="navbar-brand" href="principal.php" style="display:flex;align-items:center;gap:10px;">
+      <img src="assets/logos/logo_tecnica.png" alt="EST" style="height:70px;width:auto;object-fit:contain;filter:brightness(0) invert(1);">
+      <img src="assets/logos/logo_prog.png" alt="Prog" style="height:70px;width:auto;object-fit:contain;">
+      <span style="width:1px;height:50px;background:rgba(255,255,255,0.2);display:inline-block;margin:0 6px;"></span>
+      Vidriera<span>Web</span>
+    </a>
     <div class="d-flex gap-2 flex-wrap">
       <a href="lista.php" class="btn-nav">Usuarios</a>
       <a href="back/cerrar_sesion.php" class="btn-nav">Cerrar sesión</a>
@@ -220,10 +225,36 @@ if (!isset($_SESSION['user_id']) || $_SESSION['rol'] !== 'admin') {
   </div>
 </div>
 
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
 <footer>
-  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
-    <span class="footer-brand">Vidriera<span>Web</span></span>
-    <p>© 2025 VidreiraWeb — Todos los derechos reservados</p>
+  <div class="container">
+    <div class="row gy-4 align-items-center">
+
+      <!-- Logos -->
+      <div class="col-12 col-md-3 text-center text-md-start d-flex align-items-center gap-3">
+        <img src="assets/logos/logo_tecnica.png" alt="EST" style="height:60px;width:auto;filter:brightness(0) invert(1);opacity:.85;">
+        <img src="assets/logos/logo_prog.png" alt="Prog" style="height:60px;width:auto;opacity:.85;">
+      </div>
+
+      <!-- Info escuela -->
+      <div class="col-12 col-md-6 text-center">
+        <p class="footer-school-name">Escuela de Educación Técnica N°1</p>
+        <p class="footer-school-sub">E.E.S.T N°1 — Santa Teresita</p>
+        <div class="footer-info-grid">
+          <span>📍 Calle 104 y 124, Santa Teresita</span>
+          <span>📞 02246 - 423-529</span>
+          <span>✉️ <a href="mailto:tecnica1lacosta@abc.gob.ar">tecnica1lacosta@abc.gob.ar</a></span>
+          <span>🌐 <a href="https://www.tecnica1lacosta.edu.ar/" target="_blank">tecnica1lacosta.edu.ar</a></span>
+        </div>
+      </div>
+
+      <!-- Brand + copy -->
+      <div class="col-12 col-md-3 text-center text-md-end">
+        <span class="footer-brand">Vidriera<span>Web</span></span>
+        <p style="margin-top:.4rem;">© 2025 — Todos los derechos reservados</p>
+      </div>
+
+    </div>
   </div>
 </footer>
 

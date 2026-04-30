@@ -10,7 +10,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['rol'] !== 'admin') {
 }
 
 $result = mysqli_query($conexion,
-    "SELECT p.id, p.titulo, p.descripcion, p.url, p.categoria, p.estado, p.destacado,
+    "SELECT p.id, p.titulo, p.descripcion, p.url, p.imagen, p.categoria, p.estado, p.destacado,
             u.nombre AS alumno
      FROM paginas p
      JOIN usuarios u ON u.id = p.user_id

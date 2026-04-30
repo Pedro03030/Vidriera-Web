@@ -38,6 +38,7 @@
       color: var(--ink);
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 2rem 1rem;
@@ -240,6 +241,28 @@
   </style>
 </head>
 <body>
+
+  <!-- Logos destacados FUERA de la card -->
+  <div style="
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:32px;
+    margin-bottom:28px;
+    padding: 18px 32px;
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(8px);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.12);
+    width: 100%;
+    max-width: 460px;
+  ">
+    <img src="assets/logos/logo_tecnica.png" alt="EST"
+         style="height:90px;width:auto;object-fit:contain;filter:brightness(0) invert(1);drop-shadow(0 2px 8px rgba(0,0,0,0.4));">
+    <div style="width:1px;height:70px;background:rgba(255,255,255,0.2);"></div>
+    <img src="assets/logos/logo_prog.png" alt="Prog"
+         style="height:90px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.4));">
+  </div>
 
   <div class="login-card">
 

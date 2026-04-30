@@ -15,7 +15,6 @@ $titulo      = $_POST['titulo']      ?? '';
 $descripcion = $_POST['descripcion'] ?? '';
 $referencia  = $_POST['referencia']  ?? '';
 $plazo       = $_POST['plazo']       ?? 'sin_urgencia';
-$presupuesto = intval($_POST['presupuesto'] ?? 0);
 $notas       = $_POST['notas']       ?? '';
 
 if (!$titulo || !$descripcion) {
@@ -24,11 +23,11 @@ if (!$titulo || !$descripcion) {
 }
 
 $stmt = mysqli_prepare($conexion,
-    "INSERT INTO solicitudes (user_id, tipo, titulo, descripcion, referencia, plazo, presupuesto, notas, estado)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pendiente')"
+    "INSERT INTO solicitudes (user_id, tipo, titulo, descripcion, referencia, plazo, notas, estado)
+     VALUES (?, ?, ?, ?, ?, ?, ?, 'pendiente')"
 );
-mysqli_stmt_bind_param($stmt, "isssssis",
-    $user_id, $tipo, $titulo, $descripcion, $referencia, $plazo, $presupuesto, $notas
+mysqli_stmt_bind_param($stmt, "issssss",
+    $user_id, $tipo, $titulo, $descripcion, $referencia, $plazo, $notas
 );
 $ok = mysqli_stmt_execute($stmt);
 
